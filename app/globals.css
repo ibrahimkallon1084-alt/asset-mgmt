@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --bg-subtle: 244 245 247;
+  --surface: 255 255 255;
+  --border: 229 231 235;
+  --fg: 21 23 31;
+  --fg-muted: 90 98 116;
+}
+
+.dark {
+  --bg: 11 12 17;
+  --bg-subtle: 15 17 24;
+  --surface: 32 35 47;
+  --border: 51 56 74;
+  --fg: 244 245 247;
+  --fg-muted: 162 169 182;
+}
+
+@layer base {
+  body {
+    @apply bg-[rgb(var(--bg))] text-[rgb(var(--fg))] font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Asset tag motif: scalloped / punched-hole left edge + dashed border,
+     evoking a physical inventory tag punched onto a lanyard. */
+  .asset-tag {
+    position: relative;
+    @apply inline-flex items-center gap-1.5 rounded-tag border border-dashed
+      border-ink-300 dark:border-ink-600 pl-4 pr-2.5 py-1 font-mono text-xs
+      bg-[rgb(var(--bg-subtle))];
+    background-image: radial-gradient(
+      circle at 0 50%,
+      rgb(var(--bg)) 0,
+      rgb(var(--bg)) 3px,
+      transparent 3.5px
+    );
+  }
+
+  .card {
+    @apply rounded-card border border-[rgb(var(--border))] bg-[rgb(var(--surface))] shadow-card dark:shadow-card-dark;
+  }
+}
