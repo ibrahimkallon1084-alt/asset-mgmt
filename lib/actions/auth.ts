@@ -9,7 +9,6 @@ import { authSchema } from "@/lib/validations/asset";
 export interface AuthActionState {
   error?: string;
   fieldErrors?: Record<string, string>;
-  needsEmailConfirmation?: boolean;
   success?: boolean;
 }
 
@@ -50,16 +49,10 @@ export async function signUp(
   }
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp(parsed.data);
+  const { error } = await supabase.auth.signUp(parsed.data);
 
   if (error) {
     return { error: error.message };
-  }
-
-  // If email confirmation is enabled on the Supabase project, a session
-  // is not returned immediately and the user must confirm via email.
-  if (data.user && !data.session) {
-    return { needsEmailConfirmation: true };
   }
 
   redirect("/");

@@ -2,7 +2,6 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { MailCheck } from "lucide-react";
 import { signUp, type AuthActionState } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,22 +11,6 @@ const initialState: AuthActionState = {};
 
 export function SignupForm() {
   const [state, formAction, isPending] = useActionState(signUp, initialState);
-
-  if (state.needsEmailConfirmation) {
-    return (
-      <div className="flex flex-col items-center gap-3 text-center">
-        <MailCheck className="h-10 w-10 text-teal-500" />
-        <h2 className="font-display text-lg font-semibold">Check your inbox</h2>
-        <p className="text-sm text-[rgb(var(--fg-muted))]">
-          We sent a confirmation link to your email. Confirm your address to
-          finish creating your account.
-        </p>
-        <Link href="/login" className="text-sm text-brass-600 dark:text-brass-300 hover:underline">
-          Back to sign in
-        </Link>
-      </div>
-    );
-  }
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
